@@ -19,6 +19,11 @@ jobs:
             ox: git+https://github.com/oxcaml/opam-repository.git
             default: https://opam.ocaml.org
 
+      - name: Install project dependencies
+        # dune isn't part of the compiler package itself - on devbox it comes from a separate Nix profile
+        # install, which has no equivalent here, so it has to be an explicit opam install in CI.
+        run: opam install -y dune core ppx_expect ppx_jane
+
       - name: Build
         run: opam exec -- dune build
 
