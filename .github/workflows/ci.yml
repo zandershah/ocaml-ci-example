@@ -11,18 +11,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up OCaml (OxCaml)
+      - name: Set up OCaml (OxCaml) + project dependencies
+        # Everything the project needs lives in one opam-compiler spec (not a separate `opam install` step)
+        # so it all rides the action's own cache as a single transaction - dune isn't part of the compiler
+        # package itself, and a separate install step was confirmed to hit the same full-compiler-rebuild
+        # trigger every run, uncached. Must be the fully-qualified spec (not a bare version) or this input
+        # gets treated as a semver range and the extra packages are silently dropped.
         uses: ocaml/setup-ocaml@v3
         with:
-          ocaml-compiler: "oxcaml-compiler.5.4.0-ox9"
+          ocaml-compiler: "oxcaml-compiler.5.4.0-ox9,dune,core,ppx_expect,ppx_jane"
           opam-repositories: |
             ox: git+https://github.com/oxcaml/opam-repository.git
             default: https://opam.ocaml.org
-
-      - name: Install project dependencies
-        # dune isn't part of the compiler package itself - on devbox it comes from a separate Nix profile
-        # install, which has no equivalent here, so it has to be an explicit opam install in CI.
-        run: opam install -y dune core ppx_expect ppx_jane
 
       - name: Build
         run: opam exec -- dune build
