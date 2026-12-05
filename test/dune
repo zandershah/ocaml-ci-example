@@ -2,4 +2,5 @@
  (name test_mathlib)
  (libraries mathlib)
  (inline_tests)
- (preprocess (pps ppx_expect)))
+ (preprocess
+  (pps ppx_expect ppx_js_style)))
