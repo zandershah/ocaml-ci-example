@@ -1,2 +1,4 @@
 (library
- (name mathlib))
+ (name mathlib)
+ (preprocess
+  (pps ppx_js_style)))

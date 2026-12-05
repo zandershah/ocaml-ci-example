@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up OCaml (OxCaml) + project dependencies
+        # Everything the project needs lives in one opam-compiler spec (not a separate `opam install` step)
+        # so it all rides the action's own cache as a single transaction - dune isn't part of the compiler
+        # package itself, and a separate install step was confirmed to hit the same full-compiler-rebuild
+        # trigger every run, uncached. Must be the fully-qualified spec (not a bare version) or this input
+        # gets treated as a semver range and the extra packages are silently dropped.
+        # oxcaml-ocamlformat-patches: the real installable package behind the oxcaml-ocamlformat "guard"
+        # (virtual) package - plain ocamlformat doesn't correctly handle OxCaml's own syntax extensions.
+        uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "oxcaml-compiler.5.4.0-ox9,dune,core,core_unix,ppx_expect,ppx_jane,oxcaml-ocamlformat-patches,ppx_js_style"
+          opam-repositories: |
+            ox: git+https://github.com/oxcaml/opam-repository.git
+            default: https://opam.ocaml.org
+
+      - name: Build
+        run: opam exec -- dune build
+
+      - name: Check formatting (janestreet profile)
+        run: opam exec -- dune build @fmt
+
+      - name: Test
+        run: opam exec -- dune test
