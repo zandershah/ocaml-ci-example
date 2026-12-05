@@ -19,9 +19,12 @@ jobs:
         # gets treated as a semver range and the extra packages are silently dropped.
         # oxcaml-ocamlformat-patches: the real installable package behind the oxcaml-ocamlformat "guard"
         # (virtual) package - plain ocamlformat doesn't correctly handle OxCaml's own syntax extensions.
+        # bonsai_term/bonsai_term_test/bonsai_test: the bonsai_tui example's own deps (bonsai itself and the
+        # rest of its transitive closure - bonsai_web, incr_dom, zarith, conf-gmp, etc. - resolve
+        # automatically from these, same as any other opam package here).
         uses: ocaml/setup-ocaml@v3
         with:
-          ocaml-compiler: "oxcaml-compiler.5.4.0-ox9,dune,core,core_unix,ppx_expect,ppx_jane,oxcaml-ocamlformat-patches,ppx_js_style"
+          ocaml-compiler: "oxcaml-compiler.5.4.0-ox9,dune,core,core_unix,ppx_expect,ppx_jane,oxcaml-ocamlformat-patches,ppx_js_style,bonsai_term,bonsai_term_test,bonsai_test"
           opam-repositories: |
             ox: git+https://github.com/oxcaml/opam-repository.git
             default: https://opam.ocaml.org

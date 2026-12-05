@@ -1,0 +1,6 @@
+(library
+ (name test_bonsai_tui_counter)
+ (libraries bonsai_tui_counter bonsai_term bonsai_term_test bonsai_test core)
+ (inline_tests)
+ (preprocess
+  (pps ppx_jane ppx_expect bonsai.ppx_bonsai)))

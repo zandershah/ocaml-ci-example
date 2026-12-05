@@ -1,0 +1,5 @@
+(executables
+ (names main)
+ (libraries bonsai_tui_counter core_unix.command_unix core)
+ (preprocess
+  (pps ppx_jane bonsai.ppx_bonsai)))
