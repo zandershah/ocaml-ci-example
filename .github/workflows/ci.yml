@@ -19,7 +19,7 @@ jobs:
         # gets treated as a semver range and the extra packages are silently dropped.
         uses: ocaml/setup-ocaml@v3
         with:
-          ocaml-compiler: "oxcaml-compiler.5.4.0-ox9,dune,core,ppx_expect,ppx_jane"
+          ocaml-compiler: "oxcaml-compiler.5.4.0-ox9,dune,core,core_unix,ppx_expect,ppx_jane"
           opam-repositories: |
             ox: git+https://github.com/oxcaml/opam-repository.git
             default: https://opam.ocaml.org
