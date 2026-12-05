@@ -1,3 +1,4 @@
 (executable
  (name main)
- (libraries mathlib))
+ (libraries core core_unix.command_unix mathlib)
+ (preprocess (pps ppx_jane)))

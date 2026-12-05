@@ -1,3 +1,5 @@
-(test
+(library
  (name test_mathlib)
- (libraries mathlib))
+ (libraries mathlib)
+ (inline_tests)
+ (preprocess (pps ppx_expect)))
